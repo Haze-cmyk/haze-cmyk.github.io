@@ -65,10 +65,13 @@ p.tech{color:var(--soft);font-size:15.5px;margin:12px 0 8px}
 .photo{position:relative;margin-bottom:44px}.photo .me{display:block;margin:0;position:relative}.photo .ring{position:absolute;left:-45%;top:-45%;width:190%;height:190%;pointer-events:none}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:44px}
 .card{display:block;padding:0;background:var(--foot);border:1px solid var(--rule);border-radius:8px;overflow:hidden}.card .shot{border-width:0 0 1px;border-radius:0}.card>div{padding:22px 24px 18px}
+@media(min-width:801px){.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:0;align-items:center}.wide .shot{border-width:0 1px 0 0}.wide>div{padding:22px 32px}}
 @media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:32px}}
 /* The bubble floats above the music button until it's open or the visitor scrolls down */
 .guide{position:absolute;right:0;bottom:64px;display:flex;align-items:flex-start;gap:16px;cursor:pointer;pointer-events:auto}
 .guide.away{visibility:hidden;opacity:0;pointer-events:none}
+/* Set before the page draws, so the bubble never flashes for someone who has opened the music before */
+.heard .guide{display:none}
 .guide p{position:relative;width:148px;padding:9px 12px;font-size:16px;line-height:1.35;color:#16191d;background:#fff;border:2px solid #16191d;border-radius:6px}
 .guide p::after{content:"";position:absolute;right:44px;bottom:-8px;width:12px;height:12px;background:#fff;border:solid #16191d;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media(prefers-reduced-motion:no-preference){.guide p{animation:float 2.6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}}
