@@ -34,13 +34,13 @@ p.tech{color:var(--soft);font-size:15.5px;margin:12px 0 8px}
 /* Closed, the panel and bar wait below the screen */
 .music:not(.open)>.deck,.music:not(.open)>.row,.open>.tune,.open>.guide{visibility:hidden;opacity:0;pointer-events:none}
 .music:not(.open)>.deck,.music:not(.open)>.row{transform:translateY(280px)}.open>.tune{transform:translateY(70px)}.open>.guide{transform:translateY(120px)}
-.deck{width:264px;padding:12px 12px 0;background:var(--foot);border:1px solid var(--rule);border-radius:8px;pointer-events:auto}
+.deck{width:264px;padding:0 12px;background:var(--foot);border:1px solid var(--rule);border-radius:8px;pointer-events:auto}
 .fold{display:grid;grid-template-rows:0fr;visibility:hidden}.fold>*{min-height:0;overflow:hidden}
-.video>.deck>.video,.picking>.deck>.picker{grid-template-rows:1fr;visibility:visible}
+.video>.deck>.video,.picking>.deck>.picker{grid-template-rows:1fr;visibility:visible}.video>.deck>.video{margin-top:12px}
 .screen{border-radius:4px;background:#000}.screen iframe,#yt{display:block;width:100%;height:200px;border:0}
 .songs{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 2px;text-align:left;color:var(--soft);background:none;border:0}.songs:hover{color:var(--ink)}
 .songs::before{content:"";border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor}.picking .songs::before{transform:rotate(90deg)}
-#tracks{list-style:none;margin:0;padding:0;overflow-y:auto;max-height:max(88px,min(176px,calc(100vh - 480px)))}.picker{margin-bottom:0}.picking .picker{margin-bottom:12px}
+#tracks{overscroll-behavior:contain;list-style:none;margin:0;padding:0;overflow-y:auto;max-height:max(88px,min(176px,calc(100vh - 480px)))}.picker{margin-bottom:0}.picking .picker{margin-bottom:12px}
 #tracks button{width:100%;min-height:44px;padding:0 10px;text-align:left;color:var(--body);background:none;border:0;border-radius:4px}#tracks button:hover{color:var(--blue)}#tracks [aria-current]{background:var(--btn);color:var(--on)!important}
 .bar{display:flex;align-items:center;gap:2px;height:56px;padding:0 8px;pointer-events:auto;background:var(--foot);border:1px solid var(--rule);border-radius:8px}
 .bar button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);background:none;border:0;border-radius:50%}.bar button:hover{color:var(--blue)}
@@ -49,6 +49,11 @@ p.tech{color:var(--soft);font-size:15.5px;margin:12px 0 8px}
 .i-pause,.playing .i-play{display:none}.playing .i-pause{display:inline}
 .bar input{width:84px;height:44px;margin:0 8px;accent-color:var(--blue);cursor:pointer}
 .now{width:158px;margin:0 4px 0 12px;font-size:16px;line-height:1.25;overflow:hidden}.now b,.now a{display:block;white-space:nowrap}.now b{overflow:hidden;text-overflow:ellipsis}.now a{width:max-content;font-size:15px;color:var(--soft)}
+.bar .grow{display:none}
+/* Small: the video at the least size YouTube allows, and four buttons */
+.small{gap:6px}.small>.deck{width:202px;padding:0;overflow:hidden}.small:not(.video)>.deck{border-color:transparent;background:none;pointer-events:none}
+.small.video>.deck>.video{margin-top:0}.small .songs,.small .picker,.small .now,.small .prev,.small .bar input{display:none}
+.small>.row{width:202px}.small .bar{width:100%;height:50px;padding:0 6px;justify-content:space-between}.small .bar .grow{display:grid}.small .play{width:44px;height:44px}
 /* iPhones ignore volume set by a page */
 @supports(-webkit-touch-callout:none){.bar input{display:none}}
 @media(max-width:560px){.music{left:20px}.row{width:100%}.bar{justify-content:space-between}.now{flex:1;min-width:0;width:auto}.bar input{display:none}.deck{width:100%;max-width:264px}}
