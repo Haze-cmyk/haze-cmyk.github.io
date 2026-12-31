@@ -28,3 +28,14 @@ p.tech{color:var(--soft);font-size:15.5px;margin:12px 0 8px}
 .shot .on-light,[data-theme=light] .shot .on-dark{display:none}[data-theme=light] .shot .on-light{display:block}
 @media(max-width:800px){.me{width:168px;height:168px}header>p{font-size:18px}article,.more{grid-template-columns:minmax(0,1fr);gap:22px;padding:32px 0}.more{gap:36px;padding-bottom:0}main{padding-block:48px 60px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}body,.theme,ul a{transition:background-color .3s,color .3s,border-color .3s}.theme::before{transition:transform .3s cubic-bezier(.3,.8,.3,1),background-color .3s}.theme svg{transition:color .3s}}
+.music{position:fixed;right:20px;bottom:20px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.music button{font:inherit;cursor:pointer}
+.tune{pointer-events:auto;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;color:var(--ink);background:var(--foot);border:1px solid var(--rule);border-radius:24px}.tune:hover{border-color:var(--blue);color:var(--blue)}
+#player{width:min(360px,calc(100vw - 40px));padding:12px;background:var(--foot);border:1px solid var(--rule);border-radius:8px;pointer-events:auto}
+#player[inert]{visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none}
+.albums{display:flex;gap:8px;margin-bottom:10px}.albums button{flex:1;min-height:44px;font-size:16px;color:var(--body);background:none;border:1px solid var(--rule);border-radius:4px}.albums button:hover{border-color:var(--blue)}.albums [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on)}
+.frame,.frame iframe{display:block;width:100%;height:min(330px,calc(100vh - 260px));border:0}
+.by{margin-top:10px;font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){#player{transition:opacity .2s,transform .2s,visibility .2s}}
+/* Bandcamp's dark player has very dim track names */
+.frame .dark{filter:brightness(1.4) contrast(1.5)}
