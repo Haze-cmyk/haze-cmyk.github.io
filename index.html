@@ -118,8 +118,14 @@ const load = () => {
   document.head.append(Object.assign(document.createElement("script"), { src: "https://www.youtube.com/iframe_api" }));
 };
 const songList = (on) => { music.classList.toggle("picking", on); songs.setAttribute("aria-expanded", on); };
+// The bubble shows only until the music has been opened once, on this visit or an earlier one
+let seen = false;
+try { seen = localStorage.getItem("music-opened") === "1"; } catch {}
+const greet = () => $(".guide").classList.toggle("away", seen || scrollY > innerHeight * 0.4);
 const open = (start) => {
   music.classList.add("open");
+  seen = true; greet();
+  try { localStorage.setItem("music-opened", "1"); } catch {}
   if (!music.classList.contains("started")) music.classList.add("video");
   wanted = start;
   if (!window.onYouTubeIframeAPIReady) load(); else if (start && ready) yt.playVideo();
@@ -137,7 +143,6 @@ tune.onclick = $(".guide").onclick = () => open(true);
 addEventListener("keydown", (e) => { if (e.key === "Escape" && music.classList.contains("picking")) { songList(false); songs.focus(); } });
 const fromLink = () => { if (location.hash === "#music") open(false); };
 addEventListener("hashchange", fromLink);
-const greet = () => $(".guide").classList.toggle("away", scrollY > innerHeight * 0.4);
 addEventListener("scroll", greet, { passive: true });
 greet();
 
